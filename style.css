@@ -4,7 +4,7 @@ html,body{height:100%;overflow:hidden}
 body{background:var(--bg);color:var(--ink);font:15px/1.6 ui-monospace,'JetBrains Mono',Consolas,monospace}
 a{color:var(--a)} button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #bg{position:fixed;inset:0;width:100%;height:100%}
-.crt{position:fixed;inset:0;pointer-events:none;z-index:900;background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(0,0,0,.18) 2px 4px),radial-gradient(transparent 60%,rgba(0,0,0,.6))}
+.crt{position:fixed;inset:0;pointer-events:none;z-index:1;background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(0,0,0,.18) 2px 4px),radial-gradient(transparent 60%,rgba(0,0,0,.6))}
 #boot{position:fixed;inset:0;background:#000;z-index:1000;padding:20px;color:var(--a);overflow:hidden}
 #boot pre{white-space:pre-wrap;font:inherit}
 #skip{position:absolute;right:20px;bottom:20px;border:1px solid var(--line);padding:6px 14px}
@@ -12,13 +12,13 @@ a{color:var(--a)} button{font:inherit;color:inherit;background:none;border:0;cur
 .brand{font-weight:800;color:var(--a)} .brand b{color:var(--b)} .spacer{flex:1}
 #topbar i{font-style:normal}
 #topbar button:hover{color:var(--a)}
-#hud{position:fixed;top:45%;left:50%;transform:translate(-50%,-50%);text-align:center;width:92%;pointer-events:none}
-.glitch{position:relative;font-size:clamp(2.4rem,9vw,7rem);letter-spacing:.04em;line-height:1.1;text-shadow:0 0 30px var(--a)}
+#hud{position:fixed;top:45%;left:50%;transform:translate(-50%,-50%);text-align:center;width:min(960px,100%);padding:48px 16px;pointer-events:none;z-index:1;background:radial-gradient(closest-side,rgba(0,0,0,.96) 55%,rgba(0,0,0,.75) 75%,transparent)}
+.glitch{position:relative;font-size:clamp(2.4rem,9vw,7rem);letter-spacing:.04em;line-height:1.1;color:#fff;text-shadow:0 0 12px var(--a)}
 .glitch:before,.glitch:after{content:attr(data-text);position:absolute;inset:0}
 .glitch:before{color:var(--b);animation:g 2.4s infinite steps(2)}
 .glitch:after{color:#ff2e63;animation:g 3.1s infinite reverse steps(2)}
 @keyframes g{0%,85%,100%{opacity:0}86%{opacity:.8;transform:translate(-6px,2px);clip-path:inset(10% 0 60% 0)}92%{opacity:.8;transform:translate(6px,-2px);clip-path:inset(55% 0 12% 0)}}
-#typed{color:var(--a);font-size:1.1rem;min-height:1.6em} .hint{opacity:.6;font-size:12px;margin-top:8px}
+#typed{color:var(--a);font-size:clamp(1.2rem,2.4vw,1.7rem);font-weight:700;min-height:1.6em} .hint{color:#fff;font-size:15px;margin-top:10px}
 kbd{border:1px solid var(--line);padding:0 5px;border-radius:3px}
 #icons{position:fixed;top:52px;left:10px;display:flex;flex-direction:column;flex-wrap:wrap;max-height:calc(100% - 160px);gap:8px;z-index:2}
 #icons button{width:82px;font-size:11px;padding:4px;border-radius:8px} #icons span,#dock span{display:block;font-size:28px}
