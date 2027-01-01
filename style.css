@@ -21,7 +21,8 @@ a{color:var(--a)} button{font:inherit;color:inherit;background:none;border:0;cur
 #typed{color:var(--a);font-size:clamp(1.2rem,2.4vw,1.7rem);font-weight:700;min-height:1.6em} .hint{color:#fff;font-size:15px;margin-top:10px}
 kbd{border:1px solid var(--line);padding:0 5px;border-radius:3px}
 #icons{position:fixed;top:52px;left:10px;display:flex;flex-direction:column;flex-wrap:wrap;max-height:calc(100% - 140px);gap:2px;z-index:2}
-#icons button{width:82px;font-size:11px;padding:4px;border-radius:8px} #icons span,#dock span{display:block;font-size:28px}
+#icons button{width:82px;font-size:11px;padding:4px;border-radius:8px} #icons svg,#dock svg{display:block;width:46px;height:46px;margin:0 auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
+#icons svg{width:42px;height:42px}
 #icons button:hover{background:var(--panel);box-shadow:0 0 14px var(--a)}
 #dock{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:flex-end;padding:8px 12px;background:var(--panel);border:1px solid var(--line);border-radius:18px;z-index:500;max-width:97%}
 #dock button{font-size:0;min-width:40px;transition:transform .12s;transform-origin:bottom}
@@ -60,6 +61,6 @@ body.plain #topbar,body.plain #hud,body.plain #icons,body.plain #dock,body.plain
  #icons{flex-direction:row;max-height:none;right:6px;justify-content:center;left:6px}
  #hud{top:52%}
  .win{left:0!important;top:36px!important;width:100%!important;height:calc(100% - 116px)!important;resize:none}
- #dock{gap:0;padding:6px 4px}#dock span{font-size:22px}#dock button{min-width:0;padding:0 4px}
+ #dock{gap:0;padding:6px 4px}#dock svg{width:34px;height:34px}#dock button{min-width:0;padding:0 4px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
