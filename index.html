@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yash Bhure (Heckur) | Cybersecurity Portfolio</title>
+<meta name="description" content="Yash Bhure: ethical hacking, penetration testing and CTFs. Boot into an interactive hacker desktop.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- You read source. Good instinct. Decode me: ZmxhZ3t2aWV3X3NvdXJjZV9pc19yZWNvbn0= -->
+<div id="boot"><pre id="bootlog"></pre><button id="skip">skip boot ⏭</button></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="crt" aria-hidden="true"></div>
+
+<header id="topbar">
+  <span class="brand">☠ HECKUR<b>_OS</b></span>
+  <span id="score" title="Find the hidden flags">⚑ 0/3</span>
+  <span class="spacer"></span>
+  <button data-act="wall">wallpaper</button>
+  <button data-act="theme">theme</button>
+  <button data-act="plain">recruiter<i> mode</i></button>
+  <span id="clock"></span>
+</header>
+
+<div id="hud">
+  <h1 class="glitch" data-text="YASH BHURE">YASH BHURE</h1>
+  <p id="typed"></p>
+  <p class="hint">click an icon · type <kbd>help</kbd> in the terminal · 3 flags are hidden here</p>
+</div>
+
+<nav id="icons"></nav>
+<nav id="dock" aria-label="Dock"></nav>
+<div id="windows"></div>
+
+<main id="content">
+  <button id="back" data-act="plain">← back to HECKUR_OS</button>
+
+  <section data-app="about" data-icon="🕵️" data-title="whoami">
+    <div class="profile">
+      <img src="photo.jpg" alt="Yash Bhure">
+      <div>
+        <h2>Yash Balaji Bhure <small>aka Heckur</small></h2>
+        <p>Third-year engineering student in Pune, working where <b>offensive security</b> meets <b>AI</b>. I reproduce attacks end to end in isolated labs, then build the defences.</p>
+        <p><span class="tag">OPEN TO INTERNSHIPS · 2027</span></p>
+      </div>
+    </div>
+    <div class="stats">
+      <div><b>#2</b>globally, Goldsmiths hackathon</div>
+      <div><b>£500</b>prize, Team Root Critics</div>
+      <div><b>#2</b>COEP Bootcamp CTF</div>
+      <div><b>10/10</b>AoC 2026 side quests</div>
+    </div>
+    <h3>Log</h3>
+    <ul>
+      <li><b>MSOC, Society of Cybersecurity</b> (Sep 2025 to now): CTFs, web app testing against OWASP Top 10, traffic analysis.</li>
+      <li><b>B.Tech, Computer Science</b>, minor in Generative AI, MMCOE Pune (2024 to 2028). GPA 8.75/10.</li>
+    </ul>
+  </section>
+
+  <section data-app="projects" data-icon="🚀" data-title="exploits">
+    <article><h3>Ghost-Lab <span class="tag">2nd globally</span></h3><p>Local AI privacy firewall. Detects PII with NLP and swaps it for synthetic data before it reaches AI chatbots.</p><small>Python · NLP · Threat modelling</small></article>
+    <article><h3>CyberFinGuard <span class="tag">SIH 2025 national round</span></h3><p>Risk engine that orchestrates Nuclei and OpenVAS over a Tailscale mesh, with CVSS/EPSS based scoring.</p><small>Python · Nuclei · OpenVAS · Tailscale</small></article>
+    <article><h3>WannaCry Lab <span class="tag">isolated lab</span></h3><p>Reproduced the MS17-010 attack chain in a closed lab, then validated detection and mitigations.</p><small>Metasploit · Incident response</small></article>
+    <article><h3>SecureLAN</h3><p>Flask based encrypted file sharing, built with full documentation.</p><small>Python · Flask · Encryption</small></article>
+    <article><h3>Multi-Doc AI Agent</h3><p>Upload PDFs, CSVs and Excel files and ask anything. A supervisor agent picks the right files and answers only from them.</p><small>Python · LangGraph · ChromaDB · Streamlit</small><br><a href="https://github.com/yashbhure009/Multi_Doc_AI_Agent">source ↗</a></article>
+  </section>
+
+  <section data-app="writeups" data-icon="📓" data-title="writeups">
+    <h3>TryHackMe Advent of Cyber 2026</h3>
+    <p>All daily tasks and all ten side quests completed, with writeups.</p>
+    <p><a class="btn" href="https://yashbhure009.github.io/AdventOfCyber2026/">read writeups ↗</a>
+       <a class="btn" href="https://github.com/yashbhure009/AdventOfCyber2026">repo ↗</a></p>
+  </section>
+
+  <section data-app="trophies" data-icon="🏆" data-title="trophies">
+    <ul class="trophies">
+      <li>🥈 <b>1st Runner-Up (2nd globally)</b>, international hackathon by Goldsmiths, University of London. £500.</li>
+      <li>🚩 <b>Rank 2</b>, COEP Bootcamp CTF.</li>
+      <li>🇮🇳 <b>National Round qualifier</b>, Smart India Hackathon 2025.</li>
+      <li>🎄 <b>Advent of Cyber 2026</b>: every task and side quest.</li>
+    </ul>
+    <h3>Certifications</h3>
+    <ul>
+      <li>OPSWAT Academy OT security, associate level (10 courses, including network, email, web traffic, file and legacy system security)</li>
+      <li>Cisco Packet Tracer</li>
+      <li>TuteDude Cybersecurity</li>
+      <li><i>In progress:</i> Burp Suite, PortSwigger Web Security Academy</li>
+    </ul>
+  </section>
+
+  <section data-app="arsenal" data-icon="🧰" data-title="arsenal">
+    <h3>Security</h3><p class="chips"><i>Kali Linux</i><i>Burp Suite</i><i>Metasploit</i><i>Nmap</i><i>Wireshark</i><i>Nuclei</i><i>OpenVAS</i><i>OWASP ZAP</i></p>
+    <h3>Code</h3><p class="chips"><i>Python</i><i>Bash</i><i>Go</i><i>C/C++</i><i>JavaScript</i><i>TypeScript</i><i>Solidity</i></p>
+    <h3>Build and risk</h3><p class="chips"><i>Docker</i><i>Linux</i><i>GitHub Actions</i><i>Firebase</i><i>Supabase</i><i>CVSS/EPSS</i><i>PCI-DSS</i><i>ISO 27001</i></p>
+  </section>
+
+  <section data-app="resume" data-icon="📄" data-title="resume">
+    <p><a class="btn" href="Yash_Bhure_Resume.pdf" download>⬇ download PDF</a>
+       <a class="btn" href="Yash_Bhure_Resume.pdf" target="_blank" rel="noopener">open in new tab ↗</a></p>
+    <iframe class="pdf" src="Yash_Bhure_Resume.pdf" title="Yash Bhure resume" loading="lazy"></iframe>
+  </section>
+
+  <section data-app="contact" data-icon="📡" data-title="contact">
+    <h2>Ready to break in (ethically)</h2>
+    <p><a class="btn" href="mailto:bhureyash444@gmail.com">✉ email</a>
+    <a class="btn" href="https://github.com/yashbhure009">GitHub</a>
+    <a class="btn" href="https://linkedin.com/in/yashbhure">LinkedIn</a>
+    <a class="btn" href="https://tryhackme.com/p/yashbhure0009">TryHackMe</a></p>
+    <p>bhureyash444@gmail.com · +91 98230 10260</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
