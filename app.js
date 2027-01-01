@@ -13,7 +13,7 @@ $('#skip').onclick = endBoot;
 
 /* ---- wallpaper: warp tunnel / matrix rain ---- */
 const cv = $('#bg'), cx = cv.getContext('2d'), glyphs = '01<>{}[]#$%&アカサタナ';
-let W, H, mode = 0, mx = 0, my = 0, stars = [], drops = [];
+let W, H, mode = 1, mx = 0, my = 0, stars = [], drops = [];
 const accent = () => getComputedStyle(document.documentElement).getPropertyValue('--a').trim();
 let ac = accent();
 const rnd = () => glyphs[Math.random() * glyphs.length | 0];
