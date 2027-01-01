@@ -41,6 +41,20 @@ function frame() {
 let last = 0;
 (function loop(t = 0) { if (!document.hidden && t - last > 33) { frame(); last = t; } if (!calm) requestAnimationFrame(loop); })();
 
+/* ---- original icon set: [top colour, bottom colour, glyph] ---- */
+const ICONS = {
+  terminal: ['#3a4750', '#0b0f12', '<path d="M13 17l9 7-9 7" stroke="#00ff9c"/><path d="M26 32h10"/>'],
+  about: ['#8a6bff', '#4527b8', '<circle cx="24" cy="18" r="7"/><path d="M11 37c2-8 7-11 13-11s11 3 13 11"/>'],
+  projects: ['#ff7a59', '#d62f4b', '<path d="M24 9c7 5 9 13 6 22H18c-3-9-1-17 6-22z"/><circle cx="24" cy="20" r="3.5"/><path d="M18 26l-6 7v5l7-4M30 26l6 7v5l-7-4M24 35v5"/>'],
+  writeups: ['#35c8ff', '#1565c0', '<path d="M24 14c-4-3-9-3-14-2v24c5-1 10-1 14 2 4-3 9-3 14-2V12c-5-1-10-1-14 2zM24 14v24"/>'],
+  trophies: ['#ffd54a', '#e08600', '<path d="M16 10h16v9c0 6-3 10-8 10s-8-4-8-10zM16 13h-6c0 6 3 9 7 9M32 13h6c0 6-3 9-7 9M24 29v7M17 38h14"/>'],
+  arsenal: ['#2fe0a0', '#087a5b', '<path d="M24 8l14 5v10c0 9-6 14-14 17-8-3-14-8-14-17V13z"/><path d="M17 23l5 5 9-10"/>'],
+  resume: ['#c9d6df', '#6b7f8e', '<path d="M13 8h15l8 8v24H13zM28 8v8h8M19 23h11M19 29h11M19 35h7"/>'],
+  contact: ['#ff5fa8', '#a3167a', '<path d="M39 10L9 22l11 5 5 12zM20 27l19-17"/>']
+};
+let uid = 0;
+const svg = id => { const [a, b, g] = ICONS[id], n = `g${uid++}`; return `<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="${n}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="12" fill="url(#${n})" stroke="#fff" stroke-opacity=".25"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${g}</g></svg>`; };
+
 /* ---- window manager ---- */
 const apps = {};
 $$('#content section').forEach(s => apps[s.dataset.app] = {icon: s.dataset.icon, title: s.dataset.title, make: () => s.cloneNode(true)});
@@ -78,8 +92,8 @@ function open(id) {
 const dockBtns = {};
 const mark = () => Object.entries(dockBtns).forEach(([id, b]) => b.classList.toggle('on', !!wins[id]));
 for (const id of ['terminal', 'about', 'projects', 'writeups', 'trophies', 'arsenal', 'resume', 'contact']) {
-  const a = apps[id], html = `<span>${a.icon}</span>${a.title}`;
-  const i = el('button', '', html), d = el('button', '', html);
+  const a = apps[id];
+  const i = el('button', '', svg(id) + a.title), d = el('button', '', svg(id) + a.title);
   d.title = a.title; d.setAttribute('aria-label', a.title);
   i.onclick = d.onclick = () => open(id);
   $('#icons').append(i); $('#dock').append(d); dockBtns[id] = d;
