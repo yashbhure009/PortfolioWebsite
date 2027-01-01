@@ -1,0 +1,63 @@
+:root{--a:#00ff9c;--b:#00d2e3;--bg:#030605;--panel:#0a120f;--line:#1f3a2f;--ink:#dcece4}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 ui-monospace,'JetBrains Mono',Consolas,monospace}
+a{color:var(--a)} button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#bg{position:fixed;inset:0;width:100%;height:100%}
+.crt{position:fixed;inset:0;pointer-events:none;z-index:900;background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(0,0,0,.18) 2px 4px),radial-gradient(transparent 60%,rgba(0,0,0,.6))}
+#boot{position:fixed;inset:0;background:#000;z-index:1000;padding:20px;color:var(--a);overflow:hidden}
+#boot pre{white-space:pre-wrap;font:inherit}
+#skip{position:absolute;right:20px;bottom:20px;border:1px solid var(--line);padding:6px 14px}
+#topbar{position:fixed;top:0;left:0;right:0;height:36px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--panel);border-bottom:1px solid var(--line);z-index:500;white-space:nowrap;overflow-x:auto;font-size:13px}
+.brand{font-weight:800;color:var(--a)} .brand b{color:var(--b)} .spacer{flex:1}
+#topbar i{font-style:normal}
+#topbar button:hover{color:var(--a)}
+#hud{position:fixed;top:45%;left:50%;transform:translate(-50%,-50%);text-align:center;width:92%;pointer-events:none}
+.glitch{position:relative;font-size:clamp(2.4rem,9vw,7rem);letter-spacing:.04em;line-height:1.1;text-shadow:0 0 30px var(--a)}
+.glitch:before,.glitch:after{content:attr(data-text);position:absolute;inset:0}
+.glitch:before{color:var(--b);animation:g 2.4s infinite steps(2)}
+.glitch:after{color:#ff2e63;animation:g 3.1s infinite reverse steps(2)}
+@keyframes g{0%,85%,100%{opacity:0}86%{opacity:.8;transform:translate(-6px,2px);clip-path:inset(10% 0 60% 0)}92%{opacity:.8;transform:translate(6px,-2px);clip-path:inset(55% 0 12% 0)}}
+#typed{color:var(--a);font-size:1.1rem;min-height:1.6em} .hint{opacity:.6;font-size:12px;margin-top:8px}
+kbd{border:1px solid var(--line);padding:0 5px;border-radius:3px}
+#icons{position:fixed;top:52px;left:10px;display:flex;flex-direction:column;flex-wrap:wrap;max-height:calc(100% - 160px);gap:8px;z-index:2}
+#icons button{width:82px;font-size:11px;padding:4px;border-radius:8px} #icons span,#dock span{display:block;font-size:28px}
+#icons button:hover{background:var(--panel);box-shadow:0 0 14px var(--a)}
+#dock{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:flex-end;padding:8px 12px;background:var(--panel);border:1px solid var(--line);border-radius:18px;z-index:500;max-width:97%}
+#dock button{font-size:0;min-width:40px;transition:transform .12s;transform-origin:bottom}
+#dock button.on{border-bottom:2px solid var(--a)}
+.win{position:fixed;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--a);border-radius:10px;box-shadow:0 0 35px rgba(0,255,156,.18),0 20px 60px #000;min-width:280px;min-height:180px;resize:both;overflow:hidden;animation:pop .25s}
+@keyframes pop{from{transform:scale(.6) skewX(12deg);opacity:0;filter:hue-rotate(180deg)}}
+.win.min{display:none}
+.win.max{left:0!important;top:36px!important;width:100%!important;height:calc(100% - 36px)!important;border-radius:0}
+.bar{display:flex;gap:7px;align-items:center;padding:7px 10px;border-bottom:1px solid var(--line);cursor:grab;user-select:none;touch-action:none}
+.bar button{width:13px;height:13px;border-radius:50%;background:#ff5f57}
+.bar button:nth-child(2){background:#febc2e}.bar button:nth-child(3){background:#28c840}
+.bar em{margin-left:auto;font-style:normal;color:var(--a);font-size:12px}
+.body{flex:1;overflow:auto;padding:18px}
+section h2,section h3{margin:10px 0 6px;color:var(--a)} section ul{padding-left:18px} section li{margin:6px 0}
+article{border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:10px;transition:.2s}
+article:hover{border-color:var(--a);transform:translateX(6px)}
+.tag{font-size:11px;border:1px solid var(--a);color:var(--a);border-radius:4px;padding:1px 7px;white-space:nowrap}
+.profile{display:flex;gap:16px;flex-wrap:wrap}.profile img{width:130px;height:170px;object-fit:cover;border-radius:8px;border:2px solid var(--a)}.profile div{flex:1;min-width:220px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:14px 0}
+.stats div{border:1px solid var(--line);padding:10px;border-radius:8px;font-size:12px}.stats b{display:block;font-size:24px;color:var(--a)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips i{font-style:normal;border:1px solid var(--line);padding:3px 9px;border-radius:4px}.chips i:hover{background:var(--a);color:#000}
+.btn{display:inline-block;border:1px solid var(--a);padding:6px 14px;border-radius:5px;text-decoration:none;margin:3px}.btn:hover{background:var(--a);color:#000}
+.term{height:100%;overflow:auto;padding:12px;font-size:13px;white-space:pre-wrap;word-break:break-word}
+.term form{display:flex;gap:8px}.term input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--a);font:inherit}
+#content{display:none}#back{display:none}
+body.plain{overflow:auto;height:auto}html:has(body.plain){overflow:auto;height:auto}
+body.plain #content{display:block;max-width:780px;margin:auto;padding:24px;position:relative}
+body.plain #back{display:block;color:var(--a);margin-bottom:16px}
+body.plain section{margin-bottom:36px}
+body.plain #topbar,body.plain #hud,body.plain #icons,body.plain #dock,body.plain #windows,body.plain #bg,body.plain .crt{display:none}
+.boom{animation:boom 1.6s forwards}@keyframes boom{20%{transform:translate(-20px,8px);filter:invert(1)}40%{transform:translate(25px,-10px) skewX(20deg)}60%{filter:hue-rotate(200deg) blur(3px)}100%{transform:scale(0) rotate(40deg);opacity:0}}
+@media(max-width:700px){
+ #topbar{gap:9px;padding:0 8px;font-size:12px}#topbar i,#clock{display:none}
+ #icons{flex-direction:row;max-height:none;right:6px;justify-content:center;left:6px}
+ #hud{top:52%}
+ .win{left:0!important;top:36px!important;width:100%!important;height:calc(100% - 116px)!important;resize:none}
+ #dock{gap:0;padding:6px 4px}#dock span{font-size:22px}#dock button{min-width:0;padding:0 4px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
