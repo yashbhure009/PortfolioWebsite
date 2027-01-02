@@ -103,7 +103,7 @@ $('#dock').onpointerleave = () => Object.values(dockBtns).forEach(b => b.style.t
 
 /* ---- flags ---- */
 const found = new Set();
-const FLAGS = [2230078471, 979450311, 3139760513]; // hashes only, no shortcuts
+const FLAGS = [2230078471, 979450311, 1176528594]; // hashes only, no shortcuts
 const hash = t => [...t].reduce((v, c) => Math.imul(v ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
 function submit(f = '') {
   if (!FLAGS.includes(hash(f))) return 'Wrong flag. Keep digging.';
@@ -112,15 +112,20 @@ function submit(f = '') {
   if (found.size === 3) { setTheme(['#ffd700', '#ff8c00']); return '🏆 ALL FLAGS! You are root. Send me a screenshot, I want to talk to you.'; }
   return `Captured! ${3 - found.size} to go.`;
 }
-const konami = 'ArrowUp ArrowUp ArrowDown ArrowDown ArrowLeft ArrowRight ArrowLeft ArrowRight b a';
-let keys = [];
+// no answer is stored here: the right input is what decrypts it
+const vault = [64, 213, 97, 244, 9, 113, 36, 182, 204, 37, 210, 71, 189, 87, 129, 1, 110, 213, 117, 239, 226, 124, 222, 44, 191, 4, 119, 231, 85];
+const spare = [203, 118, 230, 147, 26, 186, 83, 193, 103, 246, 103, 238, 148, 226, 28, 152, 55, 136, 224, 118, 103, 221, 135, 57, 170, 93, 214, 98, 208];
+const unlock = (code, box = vault) => { const t = String.fromCharCode(...box.map((n, i) => n ^ (hash(code + i) & 255))); return hash(t) === FLAGS[2] ? t : ''; };
+const short = k => k.replace('arrow', '')[0];
+let keys = '';
 addEventListener('keydown', e => {
-  keys = [...keys, e.key.length === 1 ? e.key.toLowerCase() : e.key].slice(-10);
-  if (keys.join(' ') === konami) alert('Cheat code accepted: ' + atob('ZmxhZ3t1cF91cF9kb3duX2Rvd25fcm9vdH0=') + '\nSubmit it in the terminal.');
+  keys = (keys + short(e.key.toLowerCase())).slice(-10);
+  const f = unlock(keys);
+  if (f) alert('Cheat code accepted: ' + f + '\nSubmit it in the terminal.');
 });
 
-let taps = 0; // touch screens have no arrow keys
-$('.brand').onclick = () => { if (++taps === 7) alert('Secret tap accepted: ' + atob('ZmxhZ3t1cF91cF9kb3duX2Rvd25fcm9vdH0=') + '\nSubmit it in the terminal.'); };
+let n = 0;
+$('.brand').onclick = () => { const f = unlock('tap' + ++n, spare); if (f) alert('Secret tap accepted: ' + f + '\nSubmit it in the terminal.'); };
 
 /* ---- themes and top bar ---- */
 const themes = [['#00ff9c', '#00d2e3'], ['#ff2e97', '#8a5bff'], ['#ff3b3b', '#ffb000'], ['#35c8ff', '#b4f8ff']];
@@ -149,7 +154,7 @@ function makeTerminal() {
   const print = s => { out.append(s + '\n'); t.scrollTop = t.scrollHeight; };
   const files = ['about', 'projects', 'writeups', 'trophies', 'arsenal', 'resume', 'contact'];
   const cmds = {
-    help: () => 'whoami  ls  cat <file>  open <app>  neofetch  nmap  matrix  theme\nsubmit <flag>  clear  exit\n(some commands are not listed...)',
+    help: () => 'whoami  ls  cat <file>  open <app>  neofetch  nmap  matrix  theme\nsubmit <flag>  cheat <code>  clear  exit\n(some commands are not listed...)',
     whoami: () => 'Yash Bhure (Heckur): ethical hacker, CTF player, open to internships.',
     ls: a => (a.includes('-a') || a.includes('-la') ? '.secret  ' : '') + files.join('  '),
     cat: ([f]) => f === '.secret' ? 'synt{uvqqra_svyrf_ner_abg_frperg}\n# hint: Caesar would rotate this 13 times' : files.includes(f) ? apps[f].make().textContent.replace(/[ \t]+/g, ' ').replace(/(\s*\n)+\s*/g, '\n').trim() : 'cat: no such file',
@@ -159,6 +164,7 @@ function makeTerminal() {
     matrix: () => { mode ^= 1; return 'wallpaper switched'; },
     theme: () => { acts.theme(); return 'theme switched'; },
     submit: ([f]) => submit(f),
+    cheat: a => unlock(a.map(w => short(w.toLowerCase())).join('')) || 'Nothing happens. Old gamers know the code.',
     clear: () => { out.textContent = ''; return ''; },
     exit: () => { t.closest('.win').querySelector('.bar button').click(); return ''; },
     sudo: a => a.join(' ') === 'hire-yash' ? (open('contact'), 'Excellent decision. Opening contact...') : a.join(' ') === 'rm -rf /' ? destroy() : 'visitor is not in the sudoers file. Try: sudo hire-yash'
